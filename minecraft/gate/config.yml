@@ -1,0 +1,34 @@
+config:
+  proxyProtocol: true
+  bedrock:
+    enabled: true
+    managed: true
+
+  servers:
+    default: minecraft-papermc:25565
+  
+  forcedHosts:
+    "default.minecraft.markgius.com": ["default"]
+    "geo.hivebedrock.network": ["default"]
+    "hivebedrock.network": ["default"]
+    "mco.lbsg.net": ["default"]
+    "play.enchanted.gg": ["default"]
+    "play.galaxite.net": ["default"]
+    "play.inpvp.net": ["default"]
+
+  # lite:
+  #   enabled: true
+  #   routes:
+  #     # route all Official Servers to the bsm host for now
+  #     - host: geo.hivebedrock.network
+  #       backend: minecraft-bsm:19132
+  #     - host: hivebedrock.network
+  #       backend: minecraft-bsm:19132
+  #     - host: mco.lbsg.net
+  #       backend: minecraft-bsm:19132
+  #     - host: play.enchanted.gg
+  #       backend: minecraft-bsm:19132
+  #     - host: play.galaxite.net
+  #       backend: minecraft-bsm:19132
+  #     - host: play.inpvp.net
+  #       backend: minecraft-bsm:19132

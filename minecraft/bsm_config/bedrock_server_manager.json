@@ -1,0 +1,4 @@
+{
+    "data_dir": "/root/bedrock-server-manager",
+    "db_url": "sqlite:////root/bedrock-server-manager/.config/bedrock-server-manager.db"
+}

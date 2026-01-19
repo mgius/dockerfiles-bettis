@@ -5,6 +5,7 @@ include:
   - immich/immich.compose.yml
   - fetch/fetch.compose.yml
   - minecraft/minecraft.compose.yml
+  - authentik/authentik.compose.yml
   
 services:
   caddy-ingress:
@@ -17,9 +18,10 @@ services:
     ports:
       - 80:80
       - 443:443
-      - 5000:5000
-      - 5001:5001
-      - 6690:6690
+      - 5000:5000 # synology
+      - 5001:5001 # synology
+      - 6690:6690 # synology
+      - 19132:19132/udp # minecraft bedrock
       # optional ports for webRTC
       # currently not working via caddy because caddy-l4 is confusing
       # - 10000:10000/udp

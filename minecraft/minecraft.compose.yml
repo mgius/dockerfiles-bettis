@@ -2,9 +2,47 @@ volumes:
   minecraft-gius-family-server-data:
   minecraft-bluemap-web:
   minecraft-bsm-data:
+  minecraft-second-survival:
+  minecraft-worlds:
+    
+services:
+  # supports bedrock as a client, but not as a backend.  And also not at all in
+  # lite mode.  Lite mode is what I'd like (lightweight proxy) and full mode
+  # would require a bedrock -> java -> bedrock packet conversion that is...weird to
+  # say the least and also seems to break whenever bedrock updates.
+  # minecraft-gate:
+  #   image: ghcr.io/minekube/gate/jre:latest
+  #   restart: unless-stopped
+  #   volumes:
+  #     - ./gate/config.yml:/config.yml:ro
+  #   ports:
+  #     - "19132:19132/udp"      # Main Minecraft Port
+
+  # minecraft-papermc:
+  #   image: marctv/minecraft-papermc-server:latest
+  #   restart: unless-stopped
+  #   volumes:
+  #     - ./papermc:/data
+      
+    
+  # does not support Mojang Bedrock Dedicated Server
+  # minecraft-waterdog:
+  #   volumes:
+  #     - ./gate/config.yml:/config.yml:ro
+  #   ports:
+  #     - "19132:19132/udp"      # Main Minecraft Port
+    
+  # minecraft-bedrock-connect:
+  #   image: pugmatt/bedrock-connect
+  #   restart: unless-stopped
+  #   ports:
+  #      - "19132:19132/udp"      # Main Minecraft Port
+  #   command: ['BedrockConnect-1.0-SNAPSHOT.jar', 'custom_servers=/app/custom_servers.json', 'featured_servers=false']
+  #   volumes:
+  #     - ./bedrock-connect/custom_servers.json:/app/custom_servers.json:ro
     
 
-services:
+  # a little bit janky, and hides the logs from the minecraft server.  Blech.
   minecraft-bsm:
     build:
       dockerfile: ./Dockerfile.bsm
@@ -12,9 +50,6 @@ services:
     environment:
       - BEDROCK_SERVER_MANAGER_NO_AUTH=true
       - PORT=11325
-    ports:
-      - "11325:11325"          # Web UI Port
-      - "19132:19132/udp"      # Main Minecraft Port
     volumes:
       - ./bsm_config:/root/.config/bedrock-server-manager
       - minecraft-bsm-data:/root/bedrock-server-manager
@@ -24,6 +59,41 @@ services:
         volume: 
           subpath: minecraft
     restart: unless-stopped
+  
+  minecraft-server-base:
+    image: itzg/minecraft-bedrock-server:2025.11.0
+    environment:
+      EULA: "TRUE"
+      ALLOW_CHEATS: "false"
+      MAX_PLAYERS: 10
+      SERVER_PORT: 19132
+      ONLINE_MODE: "true"
+      VIEW_DISTANCE: 10
+      TICK_DISTANCE: 10
+      WHITE_LIST: "false"
+      DOWNLOAD_DIR: /data/downloads
+      ENABLE_LAN_VISIBILITY: "true"
+      CHAT_RESTRICTION: "Disabled"
+      ENABLE_SSH: "true"
+      LEVEL_NAME: "BedrockWorld"
+      # these three options should be overridden
+      GAMEMODE: "survival"
+      DIFFICULTY: "peaceful"
+      SERVER_NAME: "Gius Family Server"
+    
+  minecraft-second-survival:
+    extends: minecraft-server-base
+    environment:
+      GAMEMODE: "survival"
+      DIFFICULTY: "easy"
+      SERVER_NAME: "SecondSurvival"
+      # this one was imported from minecraft-bsm, so I opted to match the level
+      # name
+      LEVEL_NAME: "Bedrock"
+    volumes:
+      - type: volume
+        source: minecraft-second-survival
+        target: /data
 
   minecraft-gius-family-server:
     image: itzg/minecraft-bedrock-server:2025.11.0
@@ -50,35 +120,34 @@ services:
       # SERVER_AUTHORITATIVE_MOVEMENT
       # CORRECT_PLAYER_MOVEMENT
 
-    ports:
-      - "19132:19132/udp"
     volumes:
       - type: volume
         source: minecraft-gius-family-server-data
         target: /data
     restart: unless-stopped
   
-  minecraft-backup:
-    image: kaiede/minecraft-bedrock-backup
-    restart: unless-stopped
-    depends_on:
-      minecraft-gius-family-server:
-        condition: "service_healthy"
-    environment:
-      TZ: "America/Los_Angeles"
-    volumes:
-      - type: volume
-        source: synology_shared
-        target: /data
-        volume: 
-          subpath: minecraft/backups
-      - type: volume
-        source: minecraft-gius-family-server-data
-        target: /source
-      - type: bind
-        source: ./backup/config.yml
-        target: /data/config.yml
-        read_only: true
+  # minecraft-backup:
+  #   image: kaiede/minecraft-bedrock-backup
+  #   restart: unless-stopped
+  #   depends_on:
+  #     minecraft-gius-family-server:
+  #       condition: "service_healthy"
+  #   environment:
+  #     TZ: "America/Los_Angeles"
+  #   volumes:
+  #     - type: volume
+  #       source: synology_shared
+  #       target: /data
+  #       volume: 
+  #         subpath: minecraft/backups
+  #     - type: volume
+  #       source: minecraft-second-surival
+  #       target: /source/SecondSurvival
+  #       read_only: true
+  #     - type: bind
+  #       source: ./backup/config.yml
+  #       target: /data/config.yml
+  #       read_only: true
 
   minecraft-bluemap:
     build:

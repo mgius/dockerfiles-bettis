@@ -78,12 +78,28 @@
                 }
             }
         }
+
+        # listen on UDP port 19132 (Minecraft Bedrock Default Port)
+        udp/:19132 {
+            route {
+                proxy {
+                    upstream udp/minecraft-second-survival:19132
+                }
+            }
+        }
     }
 }
 
 (only_allow_in_network) {
     @denied not client_ip private_ranges
     abort @denied
+}
+
+
+authentik.markgius.com {
+    # still working this out, so only works internally for now.
+    import only_allow_in_network
+    reverse_proxy authentik-server:9000
 }
 
 

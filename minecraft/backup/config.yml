@@ -13,8 +13,8 @@ trim:
 
 containers:
   bedrock:
-    - name: minecraft-gius-family-server
-      ssh: minecraft-gius-family-server:2222
-      passwordFile: /source/.remote-console.yaml
+    - name: SecondSurvival
+      ssh: minecraft-second-survival:2222
+      passwordFile: /source/SecondSurvival/.remote-console.yaml
       worlds:
-        - /source/worlds/BedrockWorld
+        - /source/SecondSurvival/worlds/BedrockWorld
