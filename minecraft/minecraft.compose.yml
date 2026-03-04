@@ -126,28 +126,28 @@ services:
         target: /data
     restart: unless-stopped
   
-  # minecraft-backup:
-  #   image: kaiede/minecraft-bedrock-backup
-  #   restart: unless-stopped
-  #   depends_on:
-  #     minecraft-gius-family-server:
-  #       condition: "service_healthy"
-  #   environment:
-  #     TZ: "America/Los_Angeles"
-  #   volumes:
-  #     - type: volume
-  #       source: synology_shared
-  #       target: /data
-  #       volume: 
-  #         subpath: minecraft/backups
-  #     - type: volume
-  #       source: minecraft-second-surival
-  #       target: /source/SecondSurvival
-  #       read_only: true
-  #     - type: bind
-  #       source: ./backup/config.yml
-  #       target: /data/config.yml
-  #       read_only: true
+  minecraft-backup:
+    image: kaiede/minecraft-bedrock-backup
+    restart: unless-stopped
+    depends_on:
+      minecraft-gius-family-server:
+        condition: "service_healthy"
+    environment:
+      TZ: "America/Los_Angeles"
+    volumes:
+      - type: volume
+        source: synology_shared
+        target: /data
+        volume: 
+          subpath: minecraft/backups
+      - type: volume
+        source: minecraft-second-survival
+        target: /source/SecondSurvival
+        read_only: true
+      - type: bind
+        source: ./backup/config.yml
+        target: /data/config.yml
+        read_only: true
 
   minecraft-bluemap:
     build:

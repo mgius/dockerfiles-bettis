@@ -1,8 +1,10 @@
 volumes:
   # todo: rename
   database:
+  authentik_data:
 
 services:
+  # todo set up backups?
   authentik-postgresql:
     env_file:
     - ./authentik.env
@@ -40,7 +42,7 @@ services:
     image: ${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2025.12.1}
     restart: unless-stopped
     volumes:
-    - ./data:/data
+    - authentik_data:/data
 
   authentik-worker:
     command: worker
@@ -60,7 +62,7 @@ services:
     image: ${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2025.12.1}
     restart: unless-stopped
     volumes:
-    - ./data:/data
+    - .authentik_data:/data
 
   authentik-ldap:
     env_file:

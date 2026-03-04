@@ -102,6 +102,16 @@ authentik.markgius.com {
     reverse_proxy authentik-server:9000
 }
 
+unifi.markgius.com {
+    import only_allow_in_network
+    reverse_proxy https://unifi-network-application:8443 {
+        transport http {
+            tls
+            tls_insecure_skip_verify
+        }
+    }
+}
+
 
 # DS android applications (except for Photos) use port 5000 for http and 5001 for https
 # I'm making visible for https only.
@@ -152,6 +162,12 @@ syncthing.markgius.com {
 jellyfin.markgius.com {
     reverse_proxy http://jellyfin:8096
 }
+
+http://jellyfin.markgius.com {
+    import only_allow_in_network
+    reverse_proxy http://jellyfin:8096
+}
+    
 
 # llm.markgius.com {
 #     reverse_proxy http://anythingllm:3001

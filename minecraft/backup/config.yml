@@ -17,4 +17,4 @@ containers:
       ssh: minecraft-second-survival:2222
       passwordFile: /source/SecondSurvival/.remote-console.yaml
       worlds:
-        - /source/SecondSurvival/worlds/BedrockWorld
+        - /source/SecondSurvival/worlds/Bedrock

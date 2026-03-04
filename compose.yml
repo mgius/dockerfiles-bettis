@@ -6,6 +6,8 @@ include:
   - fetch/fetch.compose.yml
   - minecraft/minecraft.compose.yml
   - authentik/authentik.compose.yml
+  - minecraft-generated/docker-compose.yaml
+  - unifi/unifi.compose.yml
   
 services:
   caddy-ingress:
@@ -44,6 +46,8 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Etc/UTC
+    ports:
+      - 21027:21027/udp
     volumes:
       - type: volume
         source: synology_shared
