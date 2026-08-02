@@ -38,6 +38,7 @@ services:
     ports:
       - 8443:8443       # Controller HTTPS
       - 3478:3478/udp   # STUN
+      - 5671:5671       # traffic flow logging
       - 10001:10001/udp # AP discovery
       - 8080:8080       # Controller HTTP (for inform)
       # - 1900:1900/udp   # optional UPNP

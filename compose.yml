@@ -6,8 +6,9 @@ include:
   - fetch/fetch.compose.yml
   - minecraft/minecraft.compose.yml
   - authentik/authentik.compose.yml
-  - minecraft-generated/docker-compose.yaml
   - unifi/unifi.compose.yml
+  - beszel/beszel.compose.yml
+  - paperless/compose.yml
   
 services:
   caddy-ingress:
@@ -17,13 +18,15 @@ services:
       network: host
       args:
         CADDY_VERSION: ${CADDY_VERSION}
+        CADDY_SECURITY_VERSION: ${CADDY_SECURITY_VERSION}
+        CADDY_L4_VERSION: ${CADDY_L4_VERSION}
     ports:
       - 80:80
       - 443:443
       - 5000:5000 # synology
       - 5001:5001 # synology
       - 6690:6690 # synology
-      - 19132:19132/udp # minecraft bedrock
+      # - 19132:19132/udp # minecraft bedrock
       # optional ports for webRTC
       # currently not working via caddy because caddy-l4 is confusing
       # - 10000:10000/udp
@@ -47,7 +50,9 @@ services:
       - PGID=1000
       - TZ=Etc/UTC
     ports:
-      - 21027:21027/udp
+      - 21027:21027/udp  # discovery broadcasts
+      - 22000:22000/tcp  # tcp sync traffic
+      - 22000:22000/udp  # QUIC sync traffic
     volumes:
       - type: volume
         source: synology_shared
@@ -62,17 +67,6 @@ services:
           subpath: syncthing/data
 
     restart: unless-stopped
-
-  prometheus:
-    image: prom/prometheus:${PROMETHEUS_VERSION}
-    volumes:
-      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - prometheus_data:/prometheus
-
-  grafana:
-    image: grafana/grafana:${GRAFANA_VERSION}
-    volumes:
-      - grafana_data:/var/lib/grafana
 
   jellyfin:
     image: jellyfin/jellyfin:${JELLYFIN_VERSION}
@@ -89,30 +83,16 @@ services:
       - type: volume
         source: videos
         target: /media
+      - type: volume
+        source: music
+        target: /music
     devices:
       - /dev/dri/renderD128:/dev/dri/renderD128
     restart: 'unless-stopped'
     environment:
       - JELLYFIN_PublishedServerUrl=https://jellyfin.markgius.com
 
-  # ollama:
-  #   image: ollama/ollama:latest
-  #   volumes:
-  #     - type: volume
-  #       source: ollama_data
-  #       target: /root/.ollama
-  #   restart: unless-stopped
-  # anythingllm:
-  #   image: mintplexlabs/anythingllm
-  #   environment:
-  #     STORAGE_DIR: /app/server/storage
-  #   volumes:
-  #     - type: volume
-  #       source: anythingllm_storage
-  #       target: /app/server/storage
-
   pihole:
-    container_name: pihole
     image: pihole/pihole:${PIHOLE_VERSION}
     # For DHCP it is recommended to remove these ports and instead add: network_mode: "host"
     ports:
@@ -135,6 +115,21 @@ services:
       default:
         ipv4_address: 192.168.254.128
 
+  tailscale-bridge:
+    image: tailscale/tailscale:latest
+    container_name: tailscale-bridge
+    volumes:
+      - tailscale_bridge_data:/var/lib/tailscale
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_ACCEPT_DNS=false
+      # CRITICAL: Tell Tailscale to advertise the entire Docker network subnet
+      - TS_EXTRA_ARGS=--advertise-routes=192.168.254.0/24
+    restart: unless-stopped
 
 volumes:
   # volumes for cache data that I would prefer not to recreate every boot but
@@ -146,6 +141,7 @@ volumes:
   anythingllm_storage:
   ollama_data:
   grafana_data:
+  tailscale_bridge_data:
 
   # strict read-only for videos
   videos:
@@ -153,6 +149,12 @@ volumes:
       type: 'nfs'
       o: "addr=192.168.1.197,ro,vers=4.0,nconnect=16"
       device: ":/volume2/video"
+
+  music:
+    driver_opts:
+      type: 'nfs'
+      o: "addr=192.168.1.197,rw,vers=4.0,nconnect=16"
+      device: ":/volume1/music"
 
   # read-write scratch drive for docker containers
   synology_shared:
