@@ -29,4 +29,5 @@ RUN \
   OAUTH_CLIENT_ID=dummyid \
   OAUTH_CLIENT_SECRET=dummysecret \
   JWT_SHARED_KEY=dummy-key \
+  COMMANDER_IP=dummy-ip \
   caddy validate --config /etc/caddy/Caddyfile
