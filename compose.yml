@@ -6,7 +6,6 @@ include:
   - fetch/fetch.compose.yml
   - minecraft/minecraft.compose.yml
   - authentik/authentik.compose.yml
-  - unifi/unifi.compose.yml
   - beszel/beszel.compose.yml
   - paperless/compose.yml
   

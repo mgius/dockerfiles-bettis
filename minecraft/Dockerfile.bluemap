@@ -1,15 +1,15 @@
 FROM amazoncorretto:25 AS base
 
 RUN dnf install -y vim-enhanced 7zip findutils
-COPY ./jars/chunker-cli-1.14.0.jar /root/
-COPY ./jars/bluemap-5.15-cli.jar /root/
+COPY ./jars/chunker-cli-1.20.0.jar /root/chunker-cli.jar
+COPY ./jars/bluemap-5.23-cli.jar /root/bluemap-cli.jar
 
 WORKDIR /output
 
 FROM base AS chunker
 
-ENV CHUNKER_JARFILE=/root/chunker-cli-1.14.0.jar
-ENV BLUEMAP_JARFILE=/root/bluemap-5.15-cli.jar
+ENV CHUNKER_JARFILE=/root/chunker-cli.jar
+ENV BLUEMAP_JARFILE=/root/bluemap-cli.jar
 COPY --chmod=544 ./chunker-entrypoint.sh /
 
 ENTRYPOINT ["/chunker-entrypoint.sh"]

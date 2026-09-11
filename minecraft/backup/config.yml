@@ -18,3 +18,4 @@ containers:
       passwordFile: /source/SecondSurvival/.remote-console.yaml
       worlds:
         - /source/SecondSurvival/worlds/Bedrock
+      prefixContainerName: true

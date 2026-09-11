@@ -13,7 +13,7 @@ rm -rf ${WORLD_FOLDER}
 mkdir ${WORLD_FOLDER}
 
 
-OUTPUT_FORMAT=JAVA_1_21
+OUTPUT_FORMAT=JAVA_26_2
 
 # find the most recent backup in the backups folder
 # MOST_RECENT_FILE=$(ls -t $BACKUP_FOLDER/*.mcworld | head -n1)
