@@ -1,0 +1,36 @@
+volumes:
+  backrest_data:
+  backrest_cache:
+  backrest_config:
+  synology_secure:
+    driver_opts:
+      type: 'nfs'
+      o: 'addr=192.168.1.250,vers=4.1,nconnect=4'
+      device: ":/volume1/secure"
+  synology_homes:
+    driver_opts:
+      type: 'nfs'
+      o: 'addr=192.168.1.250,vers=4.1,nconnect=4'
+      device: ":/volume1/homes"
+    
+services:
+  backrest:
+    image: ghcr.io/garethgeorge/backrest:latest
+    container_name: backrest
+    hostname: backrest
+    volumes:
+      - backrest_data:/data
+      - backrest_config:/config
+      - backrest_cache:/cache
+      # paths to be backed up
+      - immich-synology:/userdata/immich:ro
+      - old_synology_photos:/userdata/photos:ro
+      - synology_secure:/userdata/secure:ro
+      - synology_homes:/userdata/homes:ro
+    environment:
+      - BACKREST_DATA=/data
+      - BACKREST_CONFIG=/config/config.json
+      - XDG_CACHE_HOME=/cache
+      - TMPDIR=/tmp
+      - TZ=America/Los_Angeles
+    restart: unless-stopped

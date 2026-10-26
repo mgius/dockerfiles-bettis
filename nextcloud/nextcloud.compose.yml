@@ -1,0 +1,54 @@
+services:
+  nextcloud-db:
+    image: mariadb:10.11
+    container_name: nextcloud-db
+    restart: unless-stopped
+    command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW
+    volumes:
+      - nextcloud-db-data:/var/lib/mysql
+    env_file: ./nextcloud.env
+    environment:
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+
+  nextcloud-redis:
+    image: redis:alpine
+    container_name: nextcloud-redis
+    restart: unless-stopped
+
+  nextcloud:
+    image: nextcloud:35.0.2-apache
+    container_name: nextcloud-app
+    restart: unless-stopped
+    depends_on:
+      - nextcloud-db
+      - nextcloud-redis
+    volumes:
+      - nextcloud-local-data:/var/www/html
+      - ./overrides.config.php:/var/www/html/config/overrides.config.php
+      - nextcloud-data:/var/www/html/data
+    env_file: ./nextcloud.env
+    environment:
+      # map to NextCloud UID/GID on synology
+      # - PUID=1029
+      # - PGID=100
+      - MYSQL_HOST=nextcloud-db
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+      - REDIS_HOST=nextcloud-redis
+    # pre_start:
+    #   - image: busybox
+    #     user: root
+    #     # This finds and updates everything in /var/www/html EXCEPT the data directory
+    #     command: sh -c 'find /var/www/html -maxdepth 1 ! -name data ! -name "." -exec chown -h 1029:100 {} +'
+
+
+volumes:
+  nextcloud-db-data:
+  nextcloud-local-data:
+  nextcloud-data:
+    driver_opts:
+      type: 'nfs'
+      o: "addr=192.168.1.250,vers=4.1,rw,nconnect=16"
+      device: ":/volume1/NextCloud"
+    

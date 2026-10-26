@@ -6,8 +6,10 @@ include:
   - fetch/fetch.compose.yml
   - minecraft/minecraft.compose.yml
   - authentik/authentik.compose.yml
-  - beszel/beszel.compose.yml
   - paperless/compose.yml
+  - valheim/valheim.compose.yml
+  - backrest/backrest.compose.yml
+  - nextcloud/nextcloud.compose.yml
   
 services:
   caddy-ingress:
@@ -146,13 +148,13 @@ volumes:
   videos:
     driver_opts:
       type: 'nfs'
-      o: "addr=192.168.1.197,ro,vers=4.0,nconnect=16"
-      device: ":/volume2/video"
+      o: "addr=192.168.1.250,ro,vers=4.1,nconnect=4"
+      device: ":/volume1/video"
 
   music:
     driver_opts:
       type: 'nfs'
-      o: "addr=192.168.1.197,rw,vers=4.0,nconnect=16"
+      o: "addr=192.168.1.250,ro,vers=4.1,nconnect=4"
       device: ":/volume1/music"
 
   # read-write scratch drive for docker containers
@@ -161,7 +163,7 @@ volumes:
       type: 'nfs'
       # force version 4 (docker prefers 3 for some reason?)
       # force nconnect=16, otherwise jellyfin will have unacceptably low performance
-      o: "addr=192.168.1.197,relatime,vers=4.0,nconnect=16"
+      o: "addr=192.168.1.250,relatime,vers=4.1,nconnect=16"
       device: ":/volume1/docker"
 
 networks:

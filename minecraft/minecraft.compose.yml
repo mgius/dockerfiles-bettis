@@ -40,6 +40,9 @@ services:
       GAMEMODE: "survival"
       DIFFICULTY: "peaceful"
       SERVER_NAME: "Gius Family Server"
+      TRANSPORT: "nethernet"
+
+
     
   minecraft-second-survival:
     extends: minecraft-server-base
@@ -57,6 +60,7 @@ services:
         target: /data
     ports:
       - "192.168.3.128:19132:19132/udp"
+      - "192.168.3.128:19140-19155:19140-19155/tcp"
 
   minecraft-gius-family-server:
     extends: minecraft-server-base
@@ -73,6 +77,7 @@ services:
     restart: unless-stopped
     ports:
       - "192.168.3.129:19132:19132/udp"
+      - "192.168.3.129:19140-19155:19140-19155/tcp"
   
   minecraft-backup:
     image: kaiede/minecraft-bedrock-backup

@@ -46,6 +46,7 @@ services:
       disable: false
     environment:
       LOG_LEVEL: debug
+      MACHINE_LEARNING_MODEL_REVISION: v2
 
   immich-redis:
     container_name: immich_redis
@@ -86,12 +87,11 @@ volumes:
   immich-synology:
     driver_opts:
       type: 'nfs'
-      o: "addr=192.168.1.197,vers=4.0,nconnect=16"
-      device: ":/volume2/immich"
+      o: "addr=192.168.1.250,vers=4.1,nconnect=16"
+      device: ":/volume1/immich"
 
   old_synology_photos:
     driver_opts:
       type: 'nfs'
-      o: "addr=192.168.1.197,ro,vers=4.0,nconnect=16"
-      device: ":/volume2/photo"
-
+      o: "addr=192.168.1.250,vers=4.1,nconnect=8"
+      device: ":/volume1/photo"

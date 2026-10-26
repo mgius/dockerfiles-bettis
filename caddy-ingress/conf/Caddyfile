@@ -49,15 +49,15 @@
 
     layer4 {
         # Listen on port 6691 (The Drive Client Port)
-        :6690 {
-            route {
-                # Forward the raw TCP stream to your NAS IP
-                # Do NOT terminate TLS.
-                proxy {
-                    upstream 192.168.1.197:6690
-                }
-            }
-        }
+        # :6690 {
+        #     route {
+        #         # Forward the raw TCP stream to your NAS IP
+        #         # Do NOT terminate TLS.
+        #         proxy {
+        #             upstream 192.168.1.197:6690
+        #         }
+        #     }
+        # }
 
         # listen on UDP port 19132 (Minecraft Bedrock Default Port)
         udp/:19132 {
@@ -110,15 +110,15 @@ unifi-os-server.markgius.com {
 
 # DS android applications (except for Photos) use port 5000 for http and 5001 for https
 # I'm making visible for https only.
-home.markgius.com:5001 {
-    # except for some asinine reason the app wants port 5001 but the server wants it on standard ports
-    reverse_proxy http://192.168.1.197
-}
+# home.markgius.com:5001 {
+#     # except for some asinine reason the app wants port 5001 but the server wants it on standard ports
+#     reverse_proxy http://192.168.1.197
+# }
 
 # Web frontend for synology and ds photos
-home.markgius.com {
-    reverse_proxy http://192.168.1.197 
-}
+# home.markgius.com {
+#     reverse_proxy http://192.168.1.197 
+# }
 
 # the main auth endpoint
 auth.markgius.com {
@@ -137,6 +137,16 @@ pihole.markgius.com {
         # pihole gets cranky unless the host header matches what it expects
         header_up Host {upstream_hostport}
     }
+}
+
+backrest.home.markgius.com {
+    authorize with loggedin
+
+    reverse_proxy http://backrest:9898
+}
+
+nextcloud.home.markgius.com {
+   reverse_proxy http://nextcloud:80 
 }
 
 syncthing.markgius.com {
