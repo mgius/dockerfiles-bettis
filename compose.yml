@@ -10,6 +10,7 @@ include:
   - valheim/valheim.compose.yml
   - backrest/backrest.compose.yml
   - nextcloud/nextcloud.compose.yml
+  - dawarich/dawarich.compose.yml
   
 services:
   caddy-ingress:
@@ -133,6 +134,19 @@ services:
       - TS_EXTRA_ARGS=--advertise-routes=192.168.254.0/24
     restart: unless-stopped
 
+  music-assistant:
+    image: ghcr.io/music-assistant/server:2.10.14 
+    container_name: music-assistant
+    restart: unless-stopped
+    environment:
+      - TZ=America/Los_Angeles
+    networks:
+      default:
+      default_macvlan:
+    volumes:
+      - music_assistant_data:/data
+      - music:/music:ro
+
 volumes:
   # volumes for cache data that I would prefer not to recreate every boot but
   # don't need to be backed up onto the NAS
@@ -144,6 +158,7 @@ volumes:
   ollama_data:
   grafana_data:
   tailscale_bridge_data:
+  music_assistant_data:
 
   # strict read-only for videos
   videos:
@@ -176,3 +191,12 @@ networks:
         - subnet: 192.168.254.0/24
           ip_range: 192.168.254.0/24
           gateway: 192.168.254.254
+  default_macvlan:
+    driver: macvlan
+    driver_opts:
+      parent: enp2s0 # Run 'ip addr' on your host to find your actual interface name
+    ipam:
+      config:
+        - subnet: 192.168.0.0/22
+          gateway: 192.168.1.1
+          ip_range: 192.168.3.64/28 # Optional: limits auto-assigned IPs to .48 - .63

@@ -1,8 +1,8 @@
 FROM amazoncorretto:25 AS base
 
 RUN dnf install -y vim-enhanced 7zip findutils
-COPY ./jars/chunker-cli-1.20.0.jar /root/chunker-cli.jar
-COPY ./jars/bluemap-5.23-cli.jar /root/bluemap-cli.jar
+COPY ./jars/chunker-cli-1.21.0.jar /root/chunker-cli.jar
+COPY ./jars/bluemap-5.29-cli.jar /root/bluemap-cli.jar
 
 WORKDIR /output
 

@@ -17,7 +17,7 @@ services:
     restart: unless-stopped
 
   nextcloud:
-    image: nextcloud:35.0.2-apache
+    image: nextcloud:${NEXTCLOUD_VERSION}-apache
     container_name: nextcloud-app
     restart: unless-stopped
     depends_on:

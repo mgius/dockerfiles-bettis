@@ -139,6 +139,19 @@ pihole.markgius.com {
     }
 }
 
+
+maps.home.markgius.com {
+    import only_allow_in_network
+
+    reverse_proxy http://dawarich_app:3000
+}
+
+music.home.markgius.com {
+    import only_allow_in_network
+
+    reverse_proxy http://music-assistant:8095
+}
+
 backrest.home.markgius.com {
     authorize with loggedin
 
