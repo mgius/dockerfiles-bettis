@@ -76,17 +76,22 @@ services:
       - minecraft-broadcast-cache:/opt/app/cache
       - ./mcxboxbroadcast/config.yml:/opt/app/config/config.yml:ro
 
-  minecraft-second-survival-connect:
-    image: strausmann/minecraft-bedrock-connect:main
-    environment:
-      NODB: "true"
-      CUSTOM_SERVERS: "/config/second-survival.json"
-      FEATURED_SERVERS: "false"
-      USER_SERVERS: "false"
-      SERVER_LIMIT: "25"
+  minecraft-connect:
+    # image: strausmann/minecraft-bedrock-connect:main
+    image: pugmatt/bedrock-connect:1.73.0
+    command:
+      - "net_mode=nethernet"  # no raknet
+      - "port=19132"  # signaling HTTP port
+      - "webrtc_port=62221"  # game traffic UDP port
+      - "db_type=none"  # store player info in json files
+      - "user_servers=false"  # users cannot create their own server list
+      - "featured_servers=false"  # featured servers are not presented
+      - "custom_servers=/config/second-survival.json"
+
     ports:
       - "192.168.3.130:19132:19132/udp"
       - "192.168.3.130:19132:19132/tcp"
+      - "62221:62221/udp"
     volumes:
       - ./connectorConfigs:/config:ro
 

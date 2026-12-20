@@ -175,6 +175,10 @@ minecraftmap.markgius.com {
 }
 
 https://minecraft.markgius.com:19132 {
+    reverse_proxy minecraft-connect:19132
+}
+
+https://second-survival.minecraft.markgius.com:19132 {
     reverse_proxy minecraft-second-survival:19132
 }
 
