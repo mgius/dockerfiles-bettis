@@ -28,7 +28,7 @@ services:
       - 5000:5000 # synology
       - 5001:5001 # synology
       - 6690:6690 # synology
-      # - 19132:19132/udp # minecraft bedrock
+      - 192.168.1.253:19132:19132 # minecraft bedrock
       # optional ports for webRTC
       # currently not working via caddy because caddy-l4 is confusing
       # - 10000:10000/udp

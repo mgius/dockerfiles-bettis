@@ -46,8 +46,12 @@
             inject headers with claims
         }
     }
-
+    # Disable HTTP/3 ONLY on the Minecraft signaling port so Caddy won't bind UDP 19132
+    servers :19132 {
+        protocols h1 h2
+    }
 }
+
 
 (only_allow_in_network) {
     @denied not client_ip private_ranges
@@ -170,9 +174,8 @@ minecraftmap.markgius.com {
     reverse_proxy http://minecraft-bluemap:8100
 }
 
-minecraft.markgius.com {
-    authorize with loggedin
-    reverse_proxy http://minecraft-bsm:11325
+https://minecraft.markgius.com:19132 {
+    reverse_proxy minecraft-second-survival:19132
 }
 
 paperless.markgius.com {

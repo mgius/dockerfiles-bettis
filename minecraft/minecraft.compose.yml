@@ -32,7 +32,7 @@ services:
       ONLINE_MODE: "true"
       VIEW_DISTANCE: 10
       TICK_DISTANCE: 10
-      WHITE_LIST: "false"
+      ALLOW_LIST: "true"
       DOWNLOAD_DIR: /data/downloads
       ENABLE_LAN_VISIBILITY: "true"
       CHAT_RESTRICTION: "Disabled"
@@ -43,8 +43,8 @@ services:
       DIFFICULTY: "peaceful"
       SERVER_NAME: "Gius Family Server"
       TRANSPORT: "nethernet"
-
-
+    volumes:
+       - ./allowlist.json:/data/allowlist.json:ro
     
   minecraft-second-survival:
     extends: minecraft-server-base
@@ -56,7 +56,8 @@ services:
       # name
       LEVEL_NAME: "Bedrock"
       DEBUG: "true"
-      SERVER_UDP_PORTS: "192.168.3.128:19140-19155:19140-19155"
+      # SERVER_UDP_PORTS: "192.168.3.128:19140-19155:19140-19155"
+      SERVER_UDP_PORTS: "<public_ipv4>:62220:62220"
     volumes:
       - type: volume
         source: minecraft-second-survival
@@ -65,6 +66,7 @@ services:
       - "192.168.3.128:19132:19132/udp"
       - "192.168.3.128:19132:19132/tcp"
       - "192.168.3.128:19140-19155:19140-19155/udp"
+      - "62220:62220/udp"
 
   minecraft-xbox-broadcast:
     image: ghcr.io/mcxboxbroadcast/standalone:latest
