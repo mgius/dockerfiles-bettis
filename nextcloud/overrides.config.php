@@ -31,5 +31,5 @@ $CONFIG = array (
         '192.168.254.1/24'
   ],
   'trashbin_retention_obligation' => '7, 7',
-  'enable_previews' => false,
+  'enable_previews' => true,
 );

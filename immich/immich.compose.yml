@@ -15,6 +15,7 @@ services:
       # Do not edit the next line. If you want to change the media storage location on your system, edit the value of UPLOAD_LOCATION in the .env file
       - immich-synology:/data
       - /etc/localtime:/etc/localtime:ro
+      - immich-cache:/cache
       - type: volume
         source: old_synology_photos
         target: /old_synology_photos
@@ -60,7 +61,10 @@ services:
 
   immich-database:
     container_name: immich_postgres
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+    # image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+    # image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0@sha256:76fba9281032296996ad752e3045c70b59cdc68bfbc0ef4e15f751a6de9ea72f 
+    # image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
     networks:
       immich_net:
     environment:
@@ -84,6 +88,7 @@ volumes:
   immich_new_db_data:
   immich-model-cache: # temporary volume for immich data before I wire it up to the NAS
   immich-data: # previous local copy delete later
+  immich-cache:
   immich-synology:
     driver_opts:
       type: 'nfs'

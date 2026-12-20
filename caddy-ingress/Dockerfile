@@ -12,8 +12,8 @@ ARG CADDY_L4_VERSION
 RUN apk add --no-cache gcc musl-dev
 
 RUN xcaddy build v${CADDY_VERSION} \
-    --with github.com/greenpau/caddy-security@${CADDY_SECURITY_VERSION} \
-    --with github.com/mholt/caddy-l4@${CADDY_L4_VERSION}
+    --with github.com/greenpau/caddy-security@${CADDY_SECURITY_VERSION}
+    # --with github.com/mholt/caddy-l4@${CADDY_L4_VERSION}
 
 # --- FINAL STAGE ---
 # Bring the global ARG down into the scope of this new stage
