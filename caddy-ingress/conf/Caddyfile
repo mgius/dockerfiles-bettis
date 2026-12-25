@@ -59,24 +59,8 @@
 }
 
 
-authentik.markgius.com {
-    # still working this out, so only works internally for now.
-    import only_allow_in_network
-    reverse_proxy authentik-server:9000
-}
-
-unifi.markgius.com {
-    # import only_allow_in_network
-    reverse_proxy https://unifi-network-application:8443 {
-        transport http {
-            tls
-            tls_insecure_skip_verify
-        }
-    }
-}
-
 unifi-os-server.markgius.com {
-    # import only_allow_in_network
+    import only_allow_in_network
     reverse_proxy {env.COMMANDER_IP}:11443 {
         # send Host and Origin headers for unifi validation purposes (otherwise it gets cranky)
         header_up Host {host}
@@ -89,18 +73,6 @@ unifi-os-server.markgius.com {
         }
     }
 }
-
-# DS android applications (except for Photos) use port 5000 for http and 5001 for https
-# I'm making visible for https only.
-# home.markgius.com:5001 {
-#     # except for some asinine reason the app wants port 5001 but the server wants it on standard ports
-#     reverse_proxy http://192.168.1.197
-# }
-
-# Web frontend for synology and ds photos
-# home.markgius.com {
-#     reverse_proxy http://192.168.1.197 
-# }
 
 # the main auth endpoint
 auth.markgius.com {
@@ -195,4 +167,14 @@ write.markgius.com {
 test.markgius.com {
     authorize with loggedin
     respond "You are Logged In"
+}
+
+argus.home.markgius.com {
+    authorize with loggedin
+    reverse_proxy http://argus:8080
+}
+
+caddy.home.markgius.com {
+    import only_allow_in_network
+    respond "{env.CADDY_VERSION}"
 }

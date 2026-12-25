@@ -5,12 +5,12 @@ include:
   - immich/immich.compose.yml
   - fetch/fetch.compose.yml
   - minecraft/minecraft.compose.yml
-  - authentik/authentik.compose.yml
   - paperless/compose.yml
   - valheim/valheim.compose.yml
   - backrest/backrest.compose.yml
   - nextcloud/nextcloud.compose.yml
   - dawarich/dawarich.compose.yml
+  - argus/argus.compose.yml
   
 services:
   caddy-ingress:
@@ -35,6 +35,8 @@ services:
       # - 40000-40100:40000-40100/udp
       # - 40000-40100:40000-40100/tcp
     env_file: ./caddy-ingress/caddy.env
+    environment:
+      - CADDY_VERSION=${CADDY_VERSION}
     volumes:
       - type: volume
         source: synology_shared
@@ -135,7 +137,7 @@ services:
     restart: unless-stopped
 
   music-assistant:
-    image: ghcr.io/music-assistant/server:2.10.14 
+    image: ghcr.io/music-assistant/server:2.11.2 
     container_name: music-assistant
     restart: unless-stopped
     environment:

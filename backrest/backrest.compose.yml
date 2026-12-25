@@ -15,7 +15,7 @@ volumes:
     
 services:
   backrest:
-    image: ghcr.io/garethgeorge/backrest:latest
+    image: ghcr.io/garethgeorge/backrest:${BACKREST_VERSION}
     container_name: backrest
     hostname: backrest
     volumes:
